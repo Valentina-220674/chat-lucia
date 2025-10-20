@@ -1,0 +1,43 @@
+<!-- Botón flotante -->
+<button class="chat-button" (click)="toggleChat()">
+  <img src="assets/imagenBot.jpg" alt="Lucía Bot">
+</button>
+
+<!-- Ventana del chat -->
+<div class="chat-window" *ngIf="isOpen">
+  <!-- Encabezado -->
+  <div class="chat-header">
+    <img src="assets/imagenBot.jpg" alt="Lucía Bot">
+    <div>
+      <h3>Lucía Bot</h3>
+      <small>En línea 💬</small>
+    </div>
+    <button (click)="toggleChat()" style="margin-left:auto; background:none; border:none; cursor:pointer;">
+      ✖
+    </button>
+  </div>
+
+  <!-- Cuerpo del chat -->
+  <div class="chat-body">
+    <div class="chat-message bot">
+      👋Bienvenid@ a CENS - Grupo EPM. Soy Lucía, tu asesora virtual y te ayudaré con tu consulta👩
+    </div>
+    <div class="chat-message user">
+      Quisiera más información sobre los servicios.
+    </div>
+    <div class="chat-message bot">
+      Claro 😊, puedo contarte más sobre nuestros planes o conectarte con un asesor.  
+      Elige una opción:
+      <br>1️⃣ Ver planes  
+      <br>2️⃣ Hablar con un asesor
+    </div>
+  </div>
+
+  <!-- Pie del chat -->
+  <div class="chat-footer">
+    <input type="text" placeholder="Escribe tu mensaje..." />
+    <button>
+      <i class="fa fa-paper-plane"></i>
+    </button>
+  </div>
+</div>

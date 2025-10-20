@@ -1,0 +1,7 @@
+/* You can add global styles to this file, and also import other style files */
+/* Fondo general con imagen */
+body {
+  background: url('assets/fondo-lucia1.png') no-repeat center center fixed;
+  background-size: 100% 100%;
+  font-family: 'Segoe UI', sans-serif;
+}
