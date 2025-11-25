@@ -15,7 +15,7 @@ export class ChatFlotanteComponent {
   isOpen = false;
   userMessage = '';
   messages = [
-    { from: 'lucia', text: '¡Hola! 😊 Soy Lucía, ¿en qué puedo ayudarte hoy?' }
+    { from: 'lucia', text: 'Soy Lucía, tu asesora virtual y te ayudaré con tu consulta' }
   ];
 
   constructor(private chatService: ChatService) {}
@@ -35,15 +35,19 @@ export class ChatFlotanteComponent {
     // Llamar al servicio
     this.chatService.sendMessage(message).subscribe({
       next: (res) => {
-        this.messages.push({ from: 'lucia', text: res.reply });
-      },
-      error: (err) => {
-        console.error('Error al enviar el mensaje:', err);
+        console.log("Respuesta de n8n:", res);
+
+        const reply = res?.reply ?? 'Sin respuesta del servidor';
+
         this.messages.push({
           from: 'lucia',
-          text: 'Lo siento 😔, hubo un problema al conectar con el servidor.'
+          text: reply
         });
-      }
-    });
+      },
+
+  error: (err) => {
+    console.log('Error:', err);
+  }
+});
   }
 }

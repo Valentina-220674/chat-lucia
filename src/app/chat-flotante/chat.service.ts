@@ -1,7 +1,7 @@
 import { Injectable } from '@angular/core';
-import { HttpClient } from '@angular/common/http';
+import { HttpClient, HttpHeaders } from '@angular/common/http';
 import { Observable } from 'rxjs';
-import { environment } from '../../enviroments/environment.dev';
+import { environment } from '../../enviroments/environment';
 
 @Injectable({ providedIn: 'root' })
 export class ChatService {
@@ -11,7 +11,14 @@ export class ChatService {
   constructor(private http: HttpClient) {}
 
   sendMessage(message: string): Observable<{ reply: string }> {
-    const body = { message };
-    return this.http.post<{ reply: string }>(`${this.apiUrl}/api/chat`, body);
+    const headers = new HttpHeaders({
+      'Content-Type': 'application/json'
+    });
+
+    return this.http.post<any>(
+      this.apiUrl,
+      { message },
+      { headers }
+    );
   }
 }
