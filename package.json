@@ -7,7 +7,10 @@
     "build": "ng build",
     "watch": "ng build --watch --configuration development",
     "test": "ng test",
-    "serve:ssr:chat-lucia": "node dist/chat-lucia/server/server.mjs"
+    "serve:ssr:chat-lucia": "node dist/chat-lucia/server/server.mjs",
+    "build:dev": "ng build --configuration=development --output-path=dist/development",
+    "build:prod": "ng build --configuration=production --output-path=dist/prod",
+    "build:local": "ng build --configuration=local --output-path=dist/local"
   },
   "prettier": {
     "printWidth": 100,

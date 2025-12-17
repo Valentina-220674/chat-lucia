@@ -6,7 +6,7 @@ import { environment } from '../../enviroments/environment';
 @Injectable({ providedIn: 'root' })
 export class ChatService {
 
-  private apiUrl = environment.apiUrl;
+  private apiUrl = environment.apiLangChain;
 
   constructor(private http: HttpClient) {}
 
@@ -17,7 +17,7 @@ export class ChatService {
 
     return this.http.post<any>(
       this.apiUrl,
-      { message },
+      { message: message },
       { headers }
     );
   }

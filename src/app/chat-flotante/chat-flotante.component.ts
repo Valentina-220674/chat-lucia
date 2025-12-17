@@ -3,6 +3,7 @@ import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { HttpClientModule } from '@angular/common/http';
 import { ChatService } from './chat.service';
+import { ChangeDetectorRef, NgZone } from '@angular/core';
 
 @Component({
   selector: 'app-chat-flotante',
@@ -15,10 +16,10 @@ export class ChatFlotanteComponent {
   isOpen = false;
   userMessage = '';
   messages = [
-    { from: 'lucia', text: 'Soy Lucía, tu asesora virtual y te ayudaré con tu consulta' }
+    { from: '', text: '' }
   ];
 
-  constructor(private chatService: ChatService) {}
+  constructor(private chatService: ChatService, private cdr: ChangeDetectorRef, private zone: NgZone) {}
 
   toggleChat() {
     this.isOpen = !this.isOpen;
@@ -34,20 +35,17 @@ export class ChatFlotanteComponent {
 
     // Llamar al servicio
     this.chatService.sendMessage(message).subscribe({
-      next: (res) => {
-        console.log("Respuesta de n8n:", res);
+  next: (res) => {
+    this.zone.run(() => {
+      this.messages.push({
+        from: 'lucia',
+        text: res.reply
+      });
 
-        const reply = res?.reply ?? 'Sin respuesta del servidor';
-
-        this.messages.push({
-          from: 'lucia',
-          text: reply
-        });
-      },
-
-  error: (err) => {
-    console.log('Error:', err);
-  }
+      this.cdr.detectChanges();
+    });
+  },
+  error: (err) => console.error(err)
 });
   }
 }
