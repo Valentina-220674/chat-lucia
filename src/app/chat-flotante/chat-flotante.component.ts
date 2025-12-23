@@ -4,6 +4,7 @@ import { FormsModule } from '@angular/forms';
 import { HttpClientModule } from '@angular/common/http';
 import { ChatService } from './chat.service';
 import { ChangeDetectorRef, NgZone } from '@angular/core';
+import { HttpClient } from '@angular/common/http';
 
 @Component({
   selector: 'app-chat-flotante',
@@ -19,11 +20,24 @@ export class ChatFlotanteComponent {
     { from: '', text: '' }
   ];
 
-  constructor(private chatService: ChatService, private cdr: ChangeDetectorRef, private zone: NgZone) {}
+  constructor(private chatService: ChatService, private cdr: ChangeDetectorRef, private zone: NgZone, private http: HttpClient) {}
 
   toggleChat() {
     this.isOpen = !this.isOpen;
   }
+
+  uploadPDF(event: any) {
+  const file = event.target.files[0];
+  if (!file) return;
+
+  const formData = new FormData();
+  formData.append("file", file);
+
+  this.http.post("http://localhost:3020/upload-pdf", formData)
+    .subscribe(() => {
+      console.log("PDF indexado");
+    });
+}
 
   sendMessage() {
     const message = this.userMessage.trim();
